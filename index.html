@@ -1,162 +1,189 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Milad Mirzaei | Poet and Singer</title>
+<title>شاعر و خواننده میلاد میرزایی</title>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    font-family: Tahoma, Arial;
 }
 
 body {
+    font-family: Tahoma, Arial, sans-serif;
     background: #101210;
-    color: white;
+    color: #f5f5f5;
+    padding-bottom: 120px;
 }
 
 header {
+    padding: 35px 20px;
     text-align: center;
-    padding: 40px 15px;
-    background: linear-gradient(135deg,#102a20,#101210);
+    background: #171b18;
+    border-bottom: 1px solid #d4af37;
 }
 
 header h1 {
     color: #d4af37;
-    font-size: 30px;
+    font-size: 27px;
+    margin-bottom: 12px;
 }
 
 header p {
-    margin-top: 12px;
-    color: #ddd;
+    color: #aaa;
+    font-size: 14px;
 }
 
 .container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 20px;
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 0 18px;
 }
 
 .search {
     width: 100%;
-    padding: 15px;
-    border-radius: 12px;
-    border: 1px solid #d4af37;
+    padding: 16px;
+    border: 1px solid #444;
     background: #1b201c;
     color: white;
-    font-size: 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
     margin-bottom: 25px;
+}
+
+.search:focus {
+    border-color: #d4af37;
+}
+
+.section-title {
+    color: #d4af37;
+    margin-bottom: 20px;
+    font-size: 19px;
 }
 
 .song {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
     background: #1b201c;
-    border: 1px solid #333;
-    padding: 15px;
-    margin-bottom: 15px;
-    border-radius: 15px;
+    border: 1px solid #303630;
+    border-radius: 12px;
+    transition: .2s;
+}
+
+.song:hover {
+    border-color: #d4af37;
 }
 
 .song img {
-    width: 85px;
-    height: 85px;
+    width: 75px;
+    height: 75px;
     object-fit: cover;
-    border-radius: 10px;
-    background: #333;
+    border-radius: 9px;
+    background: #292d29;
 }
 
-.info {
+.song-info {
     flex: 1;
     min-width: 0;
 }
 
-.info h3 {
-    color: #d4af37;
-    margin-bottom: 8px;
-    direction: ltr;
-    text-align: right;
+.song-info h3 {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 9px;
 }
 
-.info p {
-    color: #bbb;
-    font-size: 14px;
+.song-info p {
+    color: #aaa;
+    font-size: 12px;
 }
 
-.buttons {
+.actions {
     display: flex;
     gap: 8px;
-    margin-top: 12px;
+    flex-wrap: wrap;
 }
 
-button, .download {
-    background: #d4af37;
-    color: black;
+.actions button,
+.actions a {
     border: none;
-    padding: 10px 15px;
-    border-radius: 8px;
+    background: #d4af37;
+    color: #101210;
+    padding: 9px 13px;
+    border-radius: 7px;
     cursor: pointer;
     text-decoration: none;
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: bold;
 }
 
-button:hover, .download:hover {
+.actions button:hover,
+.actions a:hover {
     background: #f0d477;
+}
+
+.empty {
+    text-align: center;
+    color: #aaa;
+    padding: 30px;
+    display: none;
 }
 
 .player {
     position: fixed;
     bottom: 0;
+    right: 0;
     width: 100%;
-    background: #151915;
-    padding: 15px;
+    background: #171b18;
     border-top: 1px solid #d4af37;
+    padding: 14px 20px;
+    text-align: center;
+    z-index: 10;
 }
 
 .player p {
-    margin-bottom: 10px;
     color: #d4af37;
+    margin-bottom: 8px;
+    font-size: 13px;
 }
 
-audio {
+.player audio {
     width: 100%;
-    height: 40px;
+    max-width: 600px;
+    height: 38px;
 }
 
 footer {
     text-align: center;
-    color: #aaa;
-    padding: 25px 10px 120px;
+    padding: 25px;
+    color: #777;
+    font-size: 12px;
 }
 
-.empty {
-    text-align: center;
-    padding: 30px;
-    color: #aaa;
-}
-
-@media(max-width:600px) {
-    header h1 {
-        font-size: 23px;
-    }
-
-    .song img {
-        width: 65px;
-        height: 65px;
-    }
-
+@media(max-width: 550px) {
     .song {
-        padding: 10px;
-        gap: 10px;
+        flex-wrap: wrap;
     }
 
-    .buttons {
-        flex-wrap: wrap;
+    .song-info {
+        flex: 1;
+    }
+
+    .actions {
+        width: 100%;
+        padding-right: 90px;
+    }
+
+    header h1 {
+        font-size: 21px;
     }
 }
 </style>
@@ -166,150 +193,173 @@ footer {
 
 <header>
     <h1>شاعر و خواننده میلاد میرزایی</h1>
-    <p>Milad Mirzaei | Poet and Singer</p>
+    <p>وب‌سایت رسمی آهنگ‌ها</p>
 </header>
 
-<div class="container">
+<main class="container">
 
-<input
-    type="search"
-    id="search"
-    class="search"
-    placeholder="جستجوی آهنگ..."
-    oninput="showSongs()"
->
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="جستجوی نام آهنگ یا خواننده..."
+    >
 
-<div id="songs"></div>
+    <h2 class="section-title">فهرست آهنگ‌ها</h2>
 
+    <div id="songList"></div>
+
+    <div class="empty" id="empty">
+        آهنگی پیدا نشد!
+    </div>
+
+</main>
+
+<div class="player">
+    <p id="nowPlaying">یک آهنگ انتخاب کنید</p>
+    <audio id="audioPlayer" controls></audio>
 </div>
 
 <footer>
-    © Milad Mirzaei Music
+    © تمام حقوق محفوظ است | Milad Mirzaei
 </footer>
-
-<div class="player">
-    <p id="currentSong">هیچ آهنگی انتخاب نشده است</p>
-    <audio id="audioPlayer" controls></audio>
-</div>
 
 <script>
 
 const songs = [
+
     {
         title: "Dayi",
         artist: "Milad Mirzaei",
-        image: "dayi.jpg",
-        audio: "dayi.mp3"
+        image: "images/dayi.jpg",
+        audio: "music/dayi.mp3"
     },
+
     {
         title: "Madayee",
         artist: "Milad Mirzaei",
-        image: "madayee.jpg",
-        audio: "madayee.mp3"
+        image: "images/madayee.jpg",
+        audio: "music/madayee.mp3"
     },
+
     {
         title: "Sardarl Senin",
         artist: "Milad Mirzaei",
-        image: "sardarl-senin.jpg",
-        audio: "sardarl-senin.mp3"
+        image: "images/sardar.jpg",
+        audio: "music/sardar.mp3"
     },
+
     {
         title: "Leyla",
         artist: "Milad Mirzaei",
-        image: "leyla.jpg",
-        audio: "leyla.mp3"
+        image: "images/leila.jpg",
+        audio: "music/leila.mp3"
     },
+
     {
-        title: "Masoud Jalilian",
-        artist: "Masoud Jalilian",
-        image: "masoud-jalilian.jpg",
-        audio: "masoud-jalilian.mp3"
+        title: "Patogh Marasem",
+        artist: "Masoud Jalilian & Milad Mirzaei",
+        image: "images/patogh-marasem.jpg",
+        audio: "music/patogh-marasem.mp3"
     },
+
     {
-        title: "Milad Mirzaei",
+        title: "Sargardani",
         artist: "Milad Mirzaei",
-        image: "milad-mirzaei.jpg",
-        audio: "milad-mirzaei.mp3"
-    },
-    {
-        title: "Sargardani Eshghame Nazashti",
-        artist: "Milad Mirzaei",
-        image: "sargardani.jpg",
-        audio: "sargardani.mp3"
+        image: "images/sargardani.jpg",
+        audio: "music/sargardani.mp3"
     }
+
 ];
 
-const songsBox = document.getElementById("songs");
-const player = document.getElementById("audioPlayer");
-const currentSong = document.getElementById("currentSong");
+const songList = document.getElementById("songList");
+const audioPlayer = document.getElementById("audioPlayer");
+const nowPlaying = document.getElementById("nowPlaying");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
 
-function showSongs() {
-    const search = document.getElementById("search")
-        .value.toLowerCase();
+function renderSongs(list) {
+
+    songList.innerHTML = "";
+
+    empty.style.display = list.length ? "none" : "block";
+
+    list.forEach(song => {
+
+        const item = document.createElement("div");
+        item.className = "song";
+
+        const img = document.createElement("img");
+        img.src = song.image;
+        img.alt = song.title;
+
+        const info = document.createElement("div");
+        info.className = "song-info";
+
+        const title = document.createElement("h3");
+        title.textContent = song.title;
+
+        const artist = document.createElement("p");
+        artist.textContent = song.artist;
+
+        info.appendChild(title);
+        info.appendChild(artist);
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const playButton = document.createElement("button");
+        playButton.textContent = "▶ پخش";
+
+        playButton.onclick = () => playSong(song);
+
+        const download = document.createElement("a");
+        download.textContent = "⬇ دانلود";
+        download.href = song.audio;
+        download.download = "";
+
+        actions.appendChild(playButton);
+        actions.appendChild(download);
+
+        item.appendChild(img);
+        item.appendChild(info);
+        item.appendChild(actions);
+
+        songList.appendChild(item);
+
+    });
+
+}
+
+function playSong(song) {
+
+    audioPlayer.src = song.audio;
+    nowPlaying.textContent =
+        "در حال پخش: " + song.title + " | " + song.artist;
+
+    audioPlayer.play().catch(() => {
+        nowPlaying.textContent =
+            "فایل آهنگ پیدا نشد یا قابل پخش نیست.";
+    });
+
+}
+
+search.addEventListener("input", () => {
+
+    const value = search.value.toLowerCase().trim();
 
     const filtered = songs.filter(song =>
-        song.title.toLowerCase().includes(search) ||
-        song.artist.toLowerCase().includes(search)
+
+        song.title.toLowerCase().includes(value) ||
+        song.artist.toLowerCase().includes(value)
+
     );
 
-    songsBox.innerHTML = "";
+    renderSongs(filtered);
 
-    if(filtered.length === 0) {
-        songsBox.innerHTML =
-            '<div class="empty">آهنگی پیدا نشد</div>';
-        return;
-    }
-
-    filtered.forEach(song => {
-        const index = songs.indexOf(song);
-
-        songsBox.innerHTML += `
-            <div class="song">
-                <img
-                    src="${song.image}"
-                    alt="${song.title}"
-                    onerror="this.style.visibility='hidden'"
-                >
-
-                <div class="info">
-                    <h3>${song.title}</h3>
-                    <p>${song.artist}</p>
-
-                    <div class="buttons">
-                        <button onclick="playSong(${index})">
-                            ▶ پخش آهنگ
-                        </button>
-
-                        <a
-                            class="download"
-                            href="${song.audio}"
-                            download
-                        >
-                            ⬇ دانلود
-                        </a>
-                    </div>
-                </div>
-            </div>
-        `;
-    });
-}
-
-function playSong(index) {
-    const song = songs[index];
-
-    player.src = song.audio;
-    currentSong.textContent = song.title;
-
-    player.play().catch(() => {
-        alert("فایل آهنگ پیدا نشد.");
-    });
-}
-
-player.addEventListener("ended", () => {
-    currentSong.textContent = "پخش آهنگ تمام شد";
 });
 
-showSongs();
+renderSongs(songs);
 
 </script>
 
