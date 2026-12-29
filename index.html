@@ -1,74 +1,86 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Milad Mirzaei | Poet and Singer</title>
+<title>Milad Mirzaei | Official Music</title>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Tahoma, Arial;
+    font-family: Tahoma, Arial, sans-serif;
 }
 
 body {
-    background: #101210;
-    color: white;
+    background: #ffffff;
+    color: #111;
+    padding-bottom: 125px;
 }
 
 header {
+    background: #111;
+    color: white;
+    padding: 55px 20px;
     text-align: center;
-    padding: 40px 15px;
-    background: linear-gradient(135deg,#102a20,#101210);
 }
 
 header h1 {
-    color: #d4af37;
     font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 13px;
 }
 
 header p {
-    margin-top: 12px;
-    color: #ddd;
+    color: #aaa;
+    font-size: 14px;
+    direction: ltr;
 }
 
 .container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 20px;
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 21px;
+    margin-bottom: 22px;
+    color: #111;
 }
 
 .search {
     width: 100%;
-    padding: 15px;
-    border-radius: 12px;
-    border: 1px solid #d4af37;
-    background: #1b201c;
-    color: white;
-    font-size: 16px;
-    margin-bottom: 25px;
+    padding: 16px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 30px;
+}
+
+.search:focus {
+    border-color: #111;
 }
 
 .song {
     display: flex;
     align-items: center;
-    gap: 15px;
-    background: #1b201c;
-    border: 1px solid #333;
-    padding: 15px;
-    margin-bottom: 15px;
-    border-radius: 15px;
+    gap: 18px;
+    padding: 17px 5px;
+    border-bottom: 1px solid #e8e8e8;
 }
 
 .song img {
-    width: 85px;
-    height: 85px;
+    width: 75px;
+    height: 75px;
+    border-radius: 6px;
     object-fit: cover;
-    border-radius: 10px;
-    background: #333;
+    background: #eee;
 }
 
 .info {
@@ -77,82 +89,91 @@ header p {
 }
 
 .info h3 {
-    color: #d4af37;
-    margin-bottom: 8px;
-    direction: ltr;
-    text-align: right;
+    font-size: 16px;
+    color: #111;
+    margin-bottom: 9px;
 }
 
 .info p {
-    color: #bbb;
-    font-size: 14px;
+    font-size: 13px;
+    color: #777;
 }
 
 .buttons {
     display: flex;
-    gap: 8px;
+    gap: 9px;
     margin-top: 12px;
 }
 
 button, .download {
-    background: #d4af37;
-    color: black;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 8px;
+    background: #111;
+    color: white;
+    border: 1px solid #111;
+    padding: 9px 15px;
+    border-radius: 5px;
     cursor: pointer;
     text-decoration: none;
-    font-size: 13px;
+    font-size: 12px;
+    transition: .2s;
 }
 
 button:hover, .download:hover {
-    background: #f0d477;
+    background: white;
+    color: #111;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #888;
 }
 
 .player {
     position: fixed;
     bottom: 0;
+    left: 0;
     width: 100%;
-    background: #151915;
-    padding: 15px;
-    border-top: 1px solid #d4af37;
+    background: white;
+    border-top: 1px solid #ddd;
+    padding: 13px 20px;
+    z-index: 10;
 }
 
 .player p {
-    margin-bottom: 10px;
-    color: #d4af37;
+    color: #111;
+    font-size: 13px;
+    margin-bottom: 8px;
 }
 
 audio {
     width: 100%;
-    height: 40px;
+    height: 38px;
 }
 
 footer {
-    text-align: center;
+    background: #111;
     color: #aaa;
-    padding: 25px 10px 120px;
-}
-
-.empty {
     text-align: center;
-    padding: 30px;
-    color: #aaa;
+    padding: 25px;
+    font-size: 12px;
 }
 
 @media(max-width:600px) {
+    header {
+        padding: 40px 15px;
+    }
+
     header h1 {
         font-size: 23px;
     }
 
-    .song img {
-        width: 65px;
-        height: 65px;
+    .song {
+        gap: 12px;
     }
 
-    .song {
-        padding: 10px;
-        gap: 10px;
+    .song img {
+        width: 62px;
+        height: 62px;
     }
 
     .buttons {
@@ -171,15 +192,17 @@ footer {
 
 <div class="container">
 
-<input
-    type="search"
-    id="search"
-    class="search"
-    placeholder="جستجوی آهنگ..."
-    oninput="showSongs()"
->
+    <h2 class="section-title">آهنگ‌ها</h2>
 
-<div id="songs"></div>
+    <input
+        type="search"
+        id="search"
+        class="search"
+        placeholder="جستجوی نام آهنگ یا خواننده..."
+        oninput="showSongs()"
+    >
+
+    <div id="songs"></div>
 
 </div>
 
@@ -196,25 +219,25 @@ footer {
 
 const songs = [
     {
-        title: "دایی",
+        title: "Dayi",
         artist: "Milad Mirzaei",
         image: "dayi.jpg",
         audio: "dayi.mp3"
     },
     {
-        title: "مدایی",
+        title: "Madayee",
         artist: "Milad Mirzaei",
         image: "madayee.jpg",
         audio: "madayee.mp3"
     },
     {
-        title: "سردارل سنین",
+        title: "Sardarl Senin",
         artist: "Milad Mirzaei",
         image: "sardarl-senin.jpg",
         audio: "sardarl-senin.mp3"
     },
     {
-        title: "لیلا",
+        title: "Leyla",
         artist: "Milad Mirzaei",
         image: "leyla.jpg",
         audio: "leyla.mp3"
@@ -226,19 +249,21 @@ const songs = [
         audio: "patogh-marasem.mp3"
     },
     {
-        title: "سرگردانی عشقمه نذاشتی",
+        title: "Sargardani Eshghame Nazashti",
         artist: "Milad Mirzaei",
         image: "sargardani.jpg",
         audio: "sargardani.mp3"
     }
 ];
+
 const songsBox = document.getElementById("songs");
 const player = document.getElementById("audioPlayer");
 const currentSong = document.getElementById("currentSong");
 
 function showSongs() {
+
     const search = document.getElementById("search")
-        .value.toLowerCase();
+        .value.toLowerCase().trim();
 
     const filtered = songs.filter(song =>
         song.title.toLowerCase().includes(search) ||
@@ -254,10 +279,12 @@ function showSongs() {
     }
 
     filtered.forEach(song => {
+
         const index = songs.indexOf(song);
 
         songsBox.innerHTML += `
             <div class="song">
+
                 <img
                     src="${song.image}"
                     alt="${song.title}"
@@ -265,10 +292,13 @@ function showSongs() {
                 >
 
                 <div class="info">
+
                     <h3>${song.title}</h3>
+
                     <p>${song.artist}</p>
 
                     <div class="buttons">
+
                         <button onclick="playSong(${index})">
                             ▶ پخش آهنگ
                         </button>
@@ -278,20 +308,26 @@ function showSongs() {
                             href="${song.audio}"
                             download
                         >
-                            ⬇ دانلود
+                            دانلود آهنگ
                         </a>
+
                     </div>
+
                 </div>
+
             </div>
         `;
     });
 }
 
 function playSong(index) {
+
     const song = songs[index];
 
     player.src = song.audio;
-    currentSong.textContent = song.title;
+
+    currentSong.textContent =
+        "در حال پخش: " + song.title;
 
     player.play().catch(() => {
         alert("فایل آهنگ پیدا نشد.");
