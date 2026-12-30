@@ -100,7 +100,7 @@
             border-radius: 15px;
             background: white;
             font-family: inherit;
-            font-size: 16px;
+            font-size: 16px; 
             outline: none;
             margin-bottom: 30px;
         }
@@ -306,7 +306,7 @@
                 title: "دایی",
                 artist: "میلاد میرزایی",
                 image: "images1.jpg.jpeg",
-                audio: "music/1.mp3",
+                audio: "music/1.mp3", 
             },
             {
                 title: "مدایی",
@@ -413,7 +413,7 @@
 
             const lyricsButton = document.createElement("button");
             lyricsButton.className = "lyrics-button";
-            lyricsButton.textContent = "متن آهنگ";
+            
 
             const lyrics = document.createElement("div");
             lyrics.className = "lyrics";
@@ -427,8 +427,6 @@
                 lyrics.style.display =
                     opened ? "none" : "block";
 
-                lyricsButton.textContent =
-                    opened ? "متن آهنگ" : "بستن متن آهنگ";
 
             });
 
